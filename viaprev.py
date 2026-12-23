@@ -27,11 +27,14 @@ if "exibir_readme" not in st.session_state:
     st.session_state.exibir_readme = False
 
 # --- 2. CARREGAMENTO DOS DADOS NACIONAIS BASE ---                      
-@st.cache_data(show_spinner=False)                                      
-def carregar_bases_nacionais():                                         
-    # 🌟 CORRIGIDO: Forçando o ano de 2010 para satisfazer a nova versão do geobr
-    sedes_municipios = geobr.read_municipal_seat(year=2010)                      
-    estados_br = geobr.read_state(year=2020) # Nova camada leve usada no cruzamento dinâmico de fronteiras
+@st.cache_data(show_spinner=False)
+def carregar_bases_nacionais():
+    sedes_municipios = gpd.read_parquet("dados/sedes_municipios.parquet")
+    estados_br = gpd.read_parquet("dados/estados_br.parquet")
+    if sedes_municipios.crs is None:
+        sedes_municipios.set_crs(epsg=4326, inplace=True)
+    if estados_br.crs is None:
+        estados_br.set_crs(epsg=4326, inplace=True)
     try:
         malha_ferroviaria = gpd.read_parquet("dados/malha_ferroviaria.parquet")
         if malha_ferroviaria.crs is None:
@@ -40,6 +43,7 @@ def carregar_bases_nacionais():
         st.sidebar.error("❌ Arquivo 'dados/malha_ferroviaria.parquet' ausente!")
         malha_ferroviaria = gpd.GeoDataFrame(geometry=[LineString([(0,0), (0,0)])], crs="EPSG:4326")
     return malha_ferroviaria, sedes_municipios, estados_br
+
 
 with st.spinner("Carregando bases geográficas de apoio..."):
     malha, sedes, estados = carregar_bases_nacionais()
