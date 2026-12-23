@@ -366,12 +366,8 @@ w_acidentes = (
 
 st.sidebar.markdown("---")
 st.sidebar.caption(
-    "🛰️ **Desenvolvedor do Sistema:**
-
-"
-    "**Tiago Luz Farani**
-
-"
+    "🛰️ **Desenvolvedor do Sistema:**\n\n"
+    "**Tiago Luz Farani**\n\n"
     "*Analista Ambiental — IBAMA*"
 )
 
@@ -1195,17 +1191,14 @@ if modo_app == "🗓️ Planejamento de Vistoria (Rota)":
 
                 coords_padas_texto = st.text_area(
                     "Lista de Coordenadas (Lat, Lon, Descrição):",
-                    placeholder="Exemplo:
--23.99142, -46.51437, Patio Paratinga
--23.55052, -46.63330, Base Paulinia",
+                    placeholder="Exemplo:\n-23.99142, -46.51437, Patio Paratinga\n-23.55052, -46.63330, Base Paulinia",
                     height=120,
                     key="txt_coords_campo",
                 )
 
                 lista_pontos_validados = []
                 if coords_padas_texto.strip():
-                    for linha_raw in coords_padas_texto.split("
-"):
+                    for linha_raw in coords_padas_texto.split("\n"):
                         if not linha_raw.strip():
                             continue
                         if "," in linha_raw:
@@ -1669,8 +1662,7 @@ if modo_app == "🗓️ Planejamento de Vistoria (Rota)":
                                         spine.set_linewidth(1.2)
 
                                     plt.title(
-                                        f"📍 {pt_row['nome_alvo']} — {pt_row['descricao']} [{pt_row['lat_ref']:.5f}, {pt_row['lon_ref']:.5f}]
-"
+                                        f"📍 {pt_row['nome_alvo']} — {pt_row['descricao']} [{pt_row['lat_ref']:.5f}, {pt_row['lon_ref']:.5f}]\n"
                                         f"Vulnerabilidade Local: {pt_row['vulnerab']} ({pt_row['trecho']})",
                                         fontsize=11,
                                         color="white",
