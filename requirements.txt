@@ -1,6 +1,5 @@
 streamlit
 geopandas
-geobr
 pyarrow
 networkx
 folium
