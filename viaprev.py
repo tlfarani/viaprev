@@ -841,7 +841,15 @@ if st.session_state.dados_calculados is not None:
             st.write("### 🗺️ Mapa Temático Dinâmico Avançado")
             
             bbox_box = dados.get("bbox_rota", None)
-            m = folium.Map(tiles="CartoDB positron")
+            m = folium.Map(tiles="OpenStreetMap")
+            folium.TileLayer(
+                tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                attr="Esri",
+                name="🛰️ Satélite (Esri)",
+                overlay=False,
+                control=True
+            ).add_to(m)
+
             
             if bbox_box is not None:
                 m.fit_bounds([[bbox_box[1], bbox_box[0]], [bbox_box[3], bbox_box[2]]])
