@@ -1,10 +1,11 @@
 streamlit
 geopandas
-geobr
+pandas
 pyarrow
 networkx
 folium
 streamlit-folium
+shapely
 matplotlib
 contextily
 reportlab
